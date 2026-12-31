@@ -1,0 +1,189 @@
+﻿Diagnose log at 2026-12-31T02:21:51Z
+
+AppPath: /usr/bin/git-credential-manager
+InstallDir: /usr/lib/git-credential-manager/
+Version: 3.1.0
+
+------------
+Diagnostic: Environment
+Outcome: Success
+Log:
+OSType: Linux
+OSVersion: Arch Linux
+Reading environment variables
+Variables:
+OLDPWD=/home/adrian
+XDG_RUNTIME_DIR=/run/user/1000
+XDG_GREETER_DATA_DIR=/var/lib/lightdm-data/adrian
+SHLVL=1
+ALACRITTY_WINDOW_ID=94506159582976
+GTK_MODULES=canberra-gtk-module
+MANAGERPID=963
+INVOCATION_ID=a744fe609d4843e1a69cbb8661e21ae4
+XDG_SESSION_DESKTOP=plasma
+PWD=/home/adrian/Projects/code/flatpak
+ICEAUTHORITY=/run/user/1000/iceauth_ykxDbK
+LOGNAME=adrian
+XDG_MENU_PREFIX=plasma-
+GDMSESSION=plasma
+USER=adrian
+KDE_SESSION_UID=1000
+DESKTOP_SESSION=plasma
+MAIL=/var/spool/mail/adrian
+KDE_SESSION_VERSION=6
+XDG_SESSION_TYPE=wayland
+GIT_TRACE2_PARENT_SID=cbc95580-bf62-4de1-a0e4-a462433b5213
+MEMORY_PRESSURE_WATCH=/sys/fs/cgroup/user.slice/user-1000.slice/user@1000.service/session.slice/plasma-kwin_wayland.service/memory.pressure
+ALACRITTY_LOG=/tmp/Alacritty-67578.log
+SESSION_MANAGER=local/kuruma:@/tmp/.ICE-unix/31301,unix/kuruma:/tmp/.ICE-unix/31301
+MANAGERPIDFDID=28825
+ALACRITTY_SOCKET=/run/user/1000/Alacritty-wayland-1-67578.sock
+VSSCRIPT_PATH=/usr/lib/python3.14/site-packages/vapoursynth/libvsscript.so
+HOME=/home/adrian
+DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus
+MEMORY_PRESSURE_WRITE=c29tZSAyMDAwMDAgMjAwMDAwMAA=
+DISPLAY=:0
+KDE_APPLICATIONS_AS_SCOPE=1
+QT_WAYLAND_RECONNECT=1
+XAUTHORITY=/run/user/1000/xauth_GmIJNY
+JOURNAL_STREAM=12:109883
+XDG_SESSION_CLASS=user
+SHELL=/usr/bin/bash
+DEBUGINFOD_URLS=https://debuginfod.archlinux.org 
+_=/usr/bin/git-credential-manager
+_JAVA_AWT_WM_NONREPARENTING=1
+XDG_DATA_DIRS=/home/adrian/.local/share/flatpak/exports/share:/var/lib/flatpak/exports/share:/usr/local/share:/usr/share
+MOTD_SHOWN=pam
+COLORTERM=truecolor
+XDG_SESSION_ID=7
+WINDOWID=94506159582976
+GTK3_MODULES=xapp-gtk3-module
+XDG_SESSION_PATH=/org/freedesktop/DisplayManager/Session2
+PATH=/usr/local/bin:/usr/bin:/bin:/usr/local/sbin:/home/adrian/.local/share/flatpak/exports/bin:/var/lib/flatpak/exports/bin:/usr/bin/site_perl:/usr/bin/vendor_perl:/usr/bin/core_perl
+XKB_DEFAULT_LAYOUT=br
+XDG_CONFIG_DIRS=/home/adrian/.config/kdedefaults:/etc/xdg
+SYSTEMD_EXEC_PID=31294
+WAYLAND_DISPLAY=wayland-1
+KDE_FULL_SESSION=true
+XDG_VTNR=8
+LANG=en_US.UTF-8
+TERM=alacritty
+XDG_CURRENT_DESKTOP=KDE
+XDG_SEAT=seat0
+GIT_TRACE2_PARENT_NAME=diagnose
+XDG_SEAT_PATH=/org/freedesktop/DisplayManager/Seat0
+------------
+Diagnostic: File system
+Outcome: Success
+Log:
+Temporary directory is '/tmp/'
+Checking basic file I/O
+Writing to temporary file '/tmp/1b4e4d9b8dab55abfdc0c181'
+Reading from temporary file '/tmp/1b4e4d9b8dab55abfdc0c181'
+Deleting temporary file '/tmp/1b4e4d9b8dab55abfdc0c181'
+Testing IFileSystem instance
+UserHomePath: /home/adrian
+UserDataDirectoryPath: /home/adrian/.gcm
+GetCurrentDirectory(): /home/adrian/Projects/code/flatpak
+------------
+Diagnostic: Networking
+Outcome: Success
+Log:
+Checking networking and HTTP stack
+Creating HTTP client
+IsNetworkAvailable: True
+Sending HEAD request to http://example.com
+Sending HEAD request to https://example.com
+Acquiring free TCP port
+Got port 39801
+Testing local HTTP loopback connections...
+Creating new HTTP listener for http://localhost:39801/
+Waiting for loopback connection
+Writing response
+Waiting for response data
+Loopback connection data OK
+------------
+Diagnostic: Git
+Outcome: Success
+Log:
+Getting Git version
+Git version is '2.98.0'
+Locating current repository
+Git repository at '/home/adrian/Projects/code/flatpak/.git'
+Listing all Git configuration
+Git configuration:
+file:/home/adrian/.gitconfig	credential.helper=
+file:/home/adrian/.gitconfig	credential.helper=/usr/bin/git-credential-manager
+file:/home/adrian/.gitconfig	credential.https://dev.azure.com.usehttppath=true
+file:.git/config	core.repositoryformatversion=0
+file:.git/config	core.filemode=true
+file:.git/config	core.bare=false
+file:.git/config	core.logallrefupdates=true
+file:.git/config	remote.origin.url=https://github.com/adrianvic/PrismLauncherCracked-Flatpak.git
+file:.git/config	remote.origin.fetch=+refs/heads/*:refs/remotes/origin/*
+file:.git/config	branch.main.remote=origin
+file:.git/config	branch.main.merge=refs/heads/main
+------------
+Diagnostic: Credential storage
+Outcome: Error
+Exception: System.Exception: No credential store has been selected.
+
+Set the GCM_CREDENTIAL_STORE environment variable or the credential.credentialStore Git configuration setting to one of the following options:
+
+  secretservice : freedesktop.org Secret Service (requires D-Bus and a Secret Service provider)
+  gpg           : GNU `pass` compatible credential storage (requires GPG and `pass`)
+  cache         : Git's in-memory credential cache
+  plaintext     : store credentials in plain-text files (UNSECURE)
+  none          : disable internal credential storage
+
+See https://aka.ms/gcm/credstores for more information.
+
+   at GitCredentialManager.CredentialStore.EnsureBackingStore() + 0x62e
+   at GitCredentialManager.CredentialStore.get_Name() + 0xc
+   at GitCredentialManager.Diagnostics.CredentialStoreDiagnostic.RunInternalAsync(IDiagnosticReporter) + 0x56
+   at GitCredentialManager.Diagnostics.Diagnostic.<RunAsync>d__6.MoveNext() + 0x9f
+Log:
+Unhandled exception: No credential store has been selected.
+
+Set the GCM_CREDENTIAL_STORE environment variable or the credential.credentialStore Git configuration setting to one of the following options:
+
+  secretservice : freedesktop.org Secret Service (requires D-Bus and a Secret Service provider)
+  gpg           : GNU `pass` compatible credential storage (requires GPG and `pass`)
+  cache         : Git's in-memory credential cache
+  plaintext     : store credentials in plain-text files (UNSECURE)
+  none          : disable internal credential storage
+
+See https://aka.ms/gcm/credstores for more information.
+
+------------
+Diagnostic: Microsoft Entra authentication
+Outcome: Success
+Log:
+Checking Git Credential Manager MSAL token cache
+CacheDirectory: /home/adrian/.gcm
+CacheFileName: msal.cache
+CacheFilePath: /home/adrian/.gcm/msal.cache
+KeyringCollection: 
+KeyringSchemaName: 
+KeyringSecretLabel: 
+KeyringAttribute1: (,)
+KeyringAttribute2: (,)
+Creating cache helper
+Verifying MSAL token cache persistence
+Checking shared Microsoft developer tool MSAL token cache
+CacheDirectory: /home/adrian/.local/.IdentityService
+CacheFileName: msal.cache
+CacheFilePath: /home/adrian/.local/.IdentityService/msal.cache
+KeyringCollection: 
+KeyringSchemaName: 
+KeyringSecretLabel: 
+KeyringAttribute1: (,)
+KeyringAttribute2: (,)
+Creating cache helper
+Verifying MSAL token cache persistence
+------------
+Diagnostic: GitHub API
+Outcome: Success
+Log:
+Using 'https://github.com/' as API target.
+Querying '/meta' endpoint

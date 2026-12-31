@@ -92,13 +92,11 @@ jobs:
         with:
           submodules: true
 
-      - name: Set short version
+      - name: Set version
         shell: bash
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
-          UPSTREAM_SHA="$(gh api /repos/PrismLauncher/PrismLauncher/branches/develop --jq '.commit.sha')"
-          echo "VERSION=${UPSTREAM_SHA::7}" >> "$GITHUB_ENV"
+          VERSION="$(awk '/url: https:\/\/github.com\/Diegiwg\/PrismLauncher-Cracked/{f=1} f && /tag:/{print $2; exit}' org.tenkuma.PrismLauncher.yml)"
+          echo "VERSION=${VERSION}" >> "$GITHUB_ENV"
 
       - name: Restore local repository
         id: restore-repository
@@ -125,9 +123,9 @@ jobs:
         # TODO(@getchoo): Pin this to a tag when https://github.com/flatpak/flatpak-github-actions/pull/237 is included in a release!
         uses: flatpak/flatpak-github-actions/flatpak-builder@0a631396999e4243489a8a6ecf54fcb9f0575078
         with:
-          manifest-path: org.prismlauncher.PrismLauncher.yml
+          manifest-path: org.tenkuma.PrismLauncher.yml
           arch: ${{ matrix.arch }}
-          branch: nightly
+          branch: stable
           bundle: PrismLauncher-${{ env.VERSION }}-${{ matrix.arch }}.flatpak
           repo-dir: ${{ env.REPOSITORY_DIR }}
           gpg-sign: ${{ env.GPG_KEY_ID }}

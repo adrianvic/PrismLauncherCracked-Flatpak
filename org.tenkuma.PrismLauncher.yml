@@ -1,9 +1,14 @@
-id: org.prismlauncher.PrismLauncher
+id: org.tenkuma.PrismLauncher
 runtime: org.kde.Platform
 runtime-version: '6.10'
 sdk: org.kde.Sdk
 sdk-extensions:
   - org.freedesktop.Sdk.Extension.openjdk17
+
+rename-desktop-file: org.prismlauncher.PrismLauncher.desktop
+rename-icon: org.prismlauncher.PrismLauncher
+rename-appdata-file: org.prismlauncher.PrismLauncher.metainfo.xml
+rename-mime-file: org.prismlauncher.PrismLauncher.xml
 
 command: prismlauncher
 finish-args:
@@ -55,8 +60,12 @@ modules:
     run-tests: true
     sources:
       - type: git
-        url: https://github.com/PrismLauncher/PrismLauncher
-        branch: develop
+        url: https://github.com/Diegiwg/PrismLauncher-Cracked.git
+        tag: 12.0.0
+        commit: 3a4fc0127088d3f1cc1064a8f66ea547953f883e
+        x-checker-data:
+          type: git
+          tag-pattern: ^([\d.]+)$
 
   - name: enhance
     buildsystem: simple
