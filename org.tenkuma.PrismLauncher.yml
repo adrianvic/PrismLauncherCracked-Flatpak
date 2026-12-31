@@ -73,6 +73,12 @@ modules:
       - install -Dm755 prime-run /app/bin/prime-run
       - mv /app/bin/prismlauncher /app/bin/prismrun
       - install -Dm755 prismlauncher /app/bin/prismlauncher
+      # Update AppStream store name and upstream developer
+      - sed -i 's|<name>Prism Launcher</name>|<name>Prism Launcher (Cracked)</name>|' /app/share/metainfo/org.prismlauncher.PrismLauncher.metainfo.xml
+      - sed -i 's|<developer id="org.prismlauncher">|<developer id="io.github.diegiwg">|' /app/share/metainfo/org.prismlauncher.PrismLauncher.metainfo.xml
+      - sed -i 's|<name>Prism Launcher Contributors</name>|<name>Diegiwg</name>|' /app/share/metainfo/org.prismlauncher.PrismLauncher.metainfo.xml
+      # Remove opaque white-background 256x256 PNG so the transparent SVG is used
+      - rm -f /app/share/icons/hicolor/256x256/apps/org.prismlauncher.PrismLauncher.png
     sources:
       # Script used to wrap instances and ensure they use dGPUs in hyprid configurations
       - type: file
