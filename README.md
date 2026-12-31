@@ -1,6 +1,6 @@
 # Prism Launcher Cracked Flatpak Repository
 
-This is the repository used to publish builds of the [launcher](https://github.com/Diegiwg/PrismLauncher-Cracked) to my own Flatpak remote at `https://prism.tenkuma.org`.
+This is the repository used to publish builds of the [Diegiwg's launcher fork](https://github.com/Diegiwg/PrismLauncher-Cracked) to my own Flatpak remote at `https://prism.tenkuma.org`.
 
 ## Usage
 
@@ -16,5 +16,6 @@ $ flatpak install org.tenkuma.PrismLauncher
 ## Special Thanks
 
 - [Official PrismLauncher flatpak repo](https://github.com/PrismLauncher/flatpak)
+- [Diegiwg's PrismLauncher fork that enables offline account](https://github.com/Diegiwg/PrismLauncher-Cracked)
 - [Flatpak's official documentation](https://docs.flatpak.org/en/latest/hosting-a-repository.html)
 - [proletarius101's](https://gitlab.com/proletarius101) [GitLab CI template](https://gitlab.com/accessable-net/gitlab-ci-templates)
